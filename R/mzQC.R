@@ -905,7 +905,11 @@ MzQCqualityMetric = R6Class(
       if (!isUndefined(self$description, verbose = FALSE)) r$description = self$description
       if (!isUndefined(self$value, verbose = FALSE)) r$value = self$value
 
-      if (length(self$unit) > 0) r$unit = self$unit  ## optional
+      if (length(self$unit) > 0) { ## optional
+        ## write a single unit as a plain cvParameter object rather than a 1-element array (both are valid according to the schema),
+        ## so a read+write round-trip does not change the file and older rmzqc versions (<= 0.7.0), which cannot read the array form, can read it
+        r$unit = if (inherits(self$unit, "list") && length(self$unit) == 1) self$unit[[1]] else self$unit
+      }
       return (jsonlite:::asJSON(r, ...))
     },
 
@@ -932,7 +936,9 @@ MzQCqualityMetric = R6Class(
       # Optional unit
       unit_data = getOptionalValue(data, "unit", list())
       if (!is.null(unit_data) && length(unit_data) > 0) {
-        self$unit = fromDatatoMzQC(MzQCcvParameter, list(unit_data), context = paste0(context, "$unit"))
+        ## the schema allows a single cvParameter (JSON object -> named list) or an array of cvParameters (JSON array -> unnamed list)
+        if (!is.null(names(unit_data))) unit_data = list(unit_data)
+        self$unit = fromDatatoMzQC(MzQCcvParameter, unit_data, context = paste0(context, "$unit"))
       } else {
         self$unit = list()
       }
