@@ -1058,10 +1058,6 @@ MzQCbaseQuality = R6Class(
     #' @param context Optional string describing location in mzQC structure that is used for more informative warning texts.
     fromData = function( mdata, context = "MzQCbaseQuality")
     {
-
-      self$metadata = fromDatatoMzQCobj(MzQCmetadata, mdata$metadata)
-      self$qualityMetrics = fromDatatoMzQC(MzQCqualityMetric, mdata$qualityMetrics) ## if mdata$qualityMetrics is empty, or NA, the empty list will be returned
-
       # Required fields
       #  - metadata is a single element
       metadata_data = check_field_exists(mdata, "metadata", "MzQCbaseQuality", paste0(context, "$metadata"), NULL)
