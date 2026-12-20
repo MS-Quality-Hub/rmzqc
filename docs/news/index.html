@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">rmzqc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -39,7 +39,13 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.7.0" id="cran-version-070-20250714">[CRAN] version 0.7.0 (2025/07/14)<a class="anchor" aria-label="anchor" href="#cran-version-070-20250714"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.7.1" id="cran-version-071-20261220">[CRAN] version 0.7.1 (2026/12/20)<a class="anchor" aria-label="anchor" href="#cran-version-071-20261220"></a></h2>
+<ul><li>fix reading of a qualityMetric’s ‘unit’ given as an array of cvParameters (as written by rmzqc &lt;= 0.7.0 itself): units were lost (accession/name became NA)</li>
+<li>a single unit is now written as a plain cvParameter object (not as 1-element array), so read+write round-trips preserve the file and older rmzqc versions can read the output</li>
+<li>2x faster reading of mzQC files: run/setQualities were parsed twice (which also duplicated some warnings)</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.7.0" id="cran-version-070-20250714">[CRAN] version 0.7.0 (2025/07/14)<a class="anchor" aria-label="anchor" href="#cran-version-070-20250714"></a></h2><p class="text-muted">CRAN release: 2025-07-16</p>
 <ul><li>4x parsing speed improvement when loading mzQC files (<a href="https://github.com/MS-Quality-hub/rmzqc/issues/27" class="external-link">#27</a>)</li>
 </ul></div>
     <div class="section level2">
@@ -63,6 +69,7 @@
 <h2 class="pkg-version" data-toc-text="0.5.5" id="cran-version-055-20250322">[CRAN] version 0.5.5 (2025/03/22)<a class="anchor" aria-label="anchor" href="#cran-version-055-20250322"></a></h2><p class="text-muted">CRAN release: 2025-03-23</p>
 <ul><li>improved api documentation</li>
 <li>more robust handling of units</li>
+<li>set cloneable=FALSE for CV_ to silence R6 &gt;= 2.6.0 warning (<a href="https://github.com/MS-Quality-hub/rmzqc/issues/22" class="external-link">#22</a>)</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.4" id="cran-version-054-20240415">[CRAN] version 0.5.4 (2024/04/15)<a class="anchor" aria-label="anchor" href="#cran-version-054-20240415"></a></h2><p class="text-muted">CRAN release: 2024-04-16</p>

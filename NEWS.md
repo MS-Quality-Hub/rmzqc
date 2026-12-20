@@ -6,7 +6,7 @@ are marked with '#<number>', e.g. '(#25)' refers to https://github.com/MS-Qualit
 
 Versions uploaded to CRAN are marked with [CRAN].
 
-# version 0.7.1 (unreleased)
+# [CRAN] version 0.7.1 (2026/12/20)
 
 * fix reading of a qualityMetric's 'unit' given as an array of cvParameters (as written by rmzqc <= 0.7.0 itself): units were lost (accession/name became NA)
 * a single unit is now written as a plain cvParameter object (not as 1-element array), so read+write round-trips preserve the file and older rmzqc versions can read the output

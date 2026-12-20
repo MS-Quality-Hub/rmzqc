@@ -1,8 +1,8 @@
-pandoc: '3.4'
+pandoc: '3.10'
 pkgdown: 2.1.2
 pkgdown_sha: ~
 articles:
   basic_guide: basic_guide.html
   using_a_custom_cv: using_a_custom_cv.html
   validation_guide: validation_guide.html
-last_built: 2025-07-15T06:44Z
+last_built: 2026-12-20T21:29Z
