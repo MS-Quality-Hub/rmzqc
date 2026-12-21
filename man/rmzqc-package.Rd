@@ -12,6 +12,7 @@ Reads, writes and validates 'mzQC' files. The 'mzQC' format is a standardized fi
 Useful links:
 \itemize{
   \item \url{https://github.com/MS-Quality-hub/rmzqc}
+  \item \url{https://ms-quality-hub.github.io/rmzqc/}
   \item Report bugs at \url{https://github.com/MS-Quality-hub/rmzqc/issues}
 }
 
