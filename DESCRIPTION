@@ -33,7 +33,7 @@ Imports:
   tools
 VignetteBuilder: knitr
 License: MIT + file LICENSE
-URL: https://github.com/MS-Quality-hub/rmzqc
+URL: https://github.com/MS-Quality-hub/rmzqc, https://ms-quality-hub.github.io/rmzqc/
 BugReports: https://github.com/MS-Quality-hub/rmzqc/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

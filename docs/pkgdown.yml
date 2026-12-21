@@ -5,4 +5,7 @@ articles:
   basic_guide: basic_guide.html
   using_a_custom_cv: using_a_custom_cv.html
   validation_guide: validation_guide.html
-last_built: 2026-12-20T21:29Z
+last_built: 2026-12-21T07:15Z
+urls:
+  reference: https://ms-quality-hub.github.io/rmzqc/reference
+  article: https://ms-quality-hub.github.io/rmzqc/articles

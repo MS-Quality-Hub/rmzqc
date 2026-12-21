@@ -1013,8 +1013,15 @@ MzQCbaseQuality = R6Class(
 
     #' @description
     #' Fetches metrics which match specified accession or name from the object.
-    #' @param accession Search by accession
-    #' @param name Search by name
+    #' @details
+    #' You must provide either the accession or the name of the metric, but not both.
+    #'
+    #' Usually there should be only one MzQCqualityMetric which matches,
+    #' however, this function will return all matches.
+    #' If no metric matches, an empty list is returned.
+    #' @param accession Accession of the MzQCqualityMetric
+    #' @param name Name of the MzQCqualityMetric (less stable than accession)
+    #' @return A list of MzQCqualityMetric's which match (an empty list if none match).
     getMetric = function( accession = NULL, name = NULL) {
       if (! xor(is.null(accession), is.null(name)))
       {
@@ -1032,12 +1039,7 @@ MzQCbaseQuality = R6Class(
         }
         else return(NULL) ## not the wanted metric
       })
-      results_filtered <- Filter(Negate(is.null), results)
-      if (length(results_filtered) == 0)
-      {
-        stop(paste0("No metric with name='", name, "' / accession='", accession, "' found."))
-      }
-      results_filtered
+      Filter(Negate(is.null), results)
     },
 
     #' @description
@@ -1076,23 +1078,6 @@ MzQCbaseQuality = R6Class(
 setOldClass("MzQCbaseQuality")
 asJSON.MzQCbaseQuality = function(x, ...) x$toJSON(...)
 setMethod("asJSON", "MzQCbaseQuality", asJSON.MzQCbaseQuality)
-
-
-#' Extract a certain metric from a runQuality's list of MzQCqualityMetric
-#'
-#' You must provide either the accession or the name of the metric, but not both.
-#'
-#' Usually there should be only one MzQCqualityMetric which matches,
-#' however, this function will return all matches.
-#'
-#' Note: this function will stop() if not results are found
-#'
-#' @name MzQCbaseQuality_getMetric
-#'
-#' @param accession Accession of the MzQCqualityMetric
-#' @param name Name of the MzQCqualityMetric (less stable than accession)
-#' @return A list of MzQCqualityMetric's which match.
-NULL
 
 
 #'

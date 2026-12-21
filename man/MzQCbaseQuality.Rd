@@ -77,11 +77,22 @@ Fetches metrics which match specified accession or name from the object.
 \subsection{Arguments}{
 \if{html}{\out{<div class="arguments">}}
 \describe{
-\item{\code{accession}}{Search by accession}
+\item{\code{accession}}{Accession of the MzQCqualityMetric}
 
-\item{\code{name}}{Search by name}
+\item{\code{name}}{Name of the MzQCqualityMetric (less stable than accession)}
 }
 \if{html}{\out{</div>}}
+}
+\subsection{Details}{
+You must provide either the accession or the name of the metric, but not both.
+
+Usually there should be only one MzQCqualityMetric which matches,
+however, this function will return all matches.
+If no metric matches, an empty list is returned.
+}
+
+\subsection{Returns}{
+A list of MzQCqualityMetric's which match (an empty list if none match).
 }
 }
 \if{html}{\out{<hr>}}

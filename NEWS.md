@@ -11,6 +11,8 @@ Versions uploaded to CRAN are marked with [CRAN].
 * fix reading of a qualityMetric's 'unit' given as an array of cvParameters (as written by rmzqc <= 0.7.0 itself): units were lost (accession/name became NA)
 * a single unit is now written as a plain cvParameter object (not as 1-element array), so read+write round-trips preserve the file and older rmzqc versions can read the output
 * up to 2x faster reading of already parsed JSON (1.2 - 1.4x for readMZQC() for reading from file): run/setQualities were parsed twice (which also duplicated some warnings)
+* `MzQCbaseQuality$getMetric()` now returns an empty list if no metric matches (instead of calling stop())
+* update local psi-ms-cv to version 4.2.24
 
 # [CRAN] version 0.7.0 (2025/07/14)
 
