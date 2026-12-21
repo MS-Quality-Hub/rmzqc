@@ -1,8 +1,6 @@
 > readMZQCFromJSON(json_raw)
 Warning: Unexpected field(s) found in data for class 'MzQCmzQC' in MzQCmzQC: newData
 
-Warning: Unexpected field(s) found in data for class 'MzQCmetadata': stuff
-
 Warning: Unexpected field(s) found in data for class 'MzQCmetadata' in MzQCmzQC$runQualities[1]$metadata: stuff
 
 <MzQCmzQC>

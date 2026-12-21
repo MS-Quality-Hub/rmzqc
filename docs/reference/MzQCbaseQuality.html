@@ -9,7 +9,7 @@ Base class of runQuality/setQuality"></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">rmzqc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -117,14 +117,26 @@ Base class of runQuality/setQuality"></head><body>
 <div class="section">
 <h4 id="arguments-2">Arguments<a class="anchor" aria-label="anchor" href="#arguments-2"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>accession</code></dt>
-<dd><p>Search by accession</p></dd>
+<dd><p>Accession of the MzQCqualityMetric</p></dd>
 
 
 <dt><code>name</code></dt>
-<dd><p>Search by name</p></dd>
+<dd><p>Name of the MzQCqualityMetric (less stable than accession)</p></dd>
 
 
 </dl><p></p></div>
+</div>
+<div class="section">
+<h4 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h4>
+<p>You must provide either the accession or the name of the metric, but not both.</p>
+<p>Usually there should be only one MzQCqualityMetric which matches,
+however, this function will return all matches.
+If no metric matches, an empty list is returned.</p>
+</div>
+
+<div class="section">
+<h4 id="returns">Returns<a class="anchor" aria-label="anchor" href="#returns"></a></h4>
+<p>A list of MzQCqualityMetric's which match (an empty list if none match).</p>
 </div>
 
 </div><p></p><hr><a id="method-MzQCbaseQuality-toJSON"></a><div class="section">

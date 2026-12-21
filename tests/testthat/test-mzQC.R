@@ -57,6 +57,14 @@ test_that("MzQCbaseQuality::getMetric = function(.self, accession = NULL, name =
   expect_equal(length(extracted_metrics), 1)
   expect_equal(extracted_metrics[[1]]$accession, "MS:4000059")
   expect_equal(extracted_metrics[[1]]$name, "number of MS1 spectra")
+
+  ## no match: empty list (no error)
+  expect_equal(data$runQualities[[1]]$getMetric(accession = "MS:0000000"), list())
+  expect_equal(data$runQualities[[1]]$getMetric(name = "no such metric"), list())
+
+  ## exactly one of accession/name is required
+  expect_error(data$runQualities[[1]]$getMetric())
+  expect_error(data$runQualities[[1]]$getMetric(accession = "MS:4000059", name = "number of MS1 spectra"))
 })
 
 

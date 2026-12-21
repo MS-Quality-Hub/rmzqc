@@ -1,7 +1,7 @@
 Package: rmzqc
 Title: Creation, Reading and Validation of 'mzqc' Files 
-Version: 0.7.0
-Date: 2025-07-14
+Version: 0.7.1
+Date: 2026-12-20
 Authors@R: 
     c(person("Chris", "Bielow", 
               email = "chris.bielow@bsc.fu-berlin.de", 
@@ -33,7 +33,7 @@ Imports:
   tools
 VignetteBuilder: knitr
 License: MIT + file LICENSE
-URL: https://github.com/MS-Quality-hub/rmzqc
+URL: https://github.com/MS-Quality-hub/rmzqc, https://ms-quality-hub.github.io/rmzqc/
 BugReports: https://github.com/MS-Quality-hub/rmzqc/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

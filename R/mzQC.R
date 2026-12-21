@@ -905,7 +905,11 @@ MzQCqualityMetric = R6Class(
       if (!isUndefined(self$description, verbose = FALSE)) r$description = self$description
       if (!isUndefined(self$value, verbose = FALSE)) r$value = self$value
 
-      if (length(self$unit) > 0) r$unit = self$unit  ## optional
+      if (length(self$unit) > 0) { ## optional
+        ## write a single unit as a plain cvParameter object rather than a 1-element array (both are valid according to the schema),
+        ## so a read+write round-trip does not change the file and older rmzqc versions (<= 0.7.0), which cannot read the array form, can read it
+        r$unit = if (inherits(self$unit, "list") && length(self$unit) == 1) self$unit[[1]] else self$unit
+      }
       return (jsonlite:::asJSON(r, ...))
     },
 
@@ -932,7 +936,9 @@ MzQCqualityMetric = R6Class(
       # Optional unit
       unit_data = getOptionalValue(data, "unit", list())
       if (!is.null(unit_data) && length(unit_data) > 0) {
-        self$unit = fromDatatoMzQC(MzQCcvParameter, list(unit_data), context = paste0(context, "$unit"))
+        ## the schema allows a single cvParameter (JSON object -> named list) or an array of cvParameters (JSON array -> unnamed list)
+        if (!is.null(names(unit_data))) unit_data = list(unit_data)
+        self$unit = fromDatatoMzQC(MzQCcvParameter, unit_data, context = paste0(context, "$unit"))
       } else {
         self$unit = list()
       }
@@ -1007,8 +1013,15 @@ MzQCbaseQuality = R6Class(
 
     #' @description
     #' Fetches metrics which match specified accession or name from the object.
-    #' @param accession Search by accession
-    #' @param name Search by name
+    #' @details
+    #' You must provide either the accession or the name of the metric, but not both.
+    #'
+    #' Usually there should be only one MzQCqualityMetric which matches,
+    #' however, this function will return all matches.
+    #' If no metric matches, an empty list is returned.
+    #' @param accession Accession of the MzQCqualityMetric
+    #' @param name Name of the MzQCqualityMetric (less stable than accession)
+    #' @return A list of MzQCqualityMetric's which match (an empty list if none match).
     getMetric = function( accession = NULL, name = NULL) {
       if (! xor(is.null(accession), is.null(name)))
       {
@@ -1026,12 +1039,7 @@ MzQCbaseQuality = R6Class(
         }
         else return(NULL) ## not the wanted metric
       })
-      results_filtered <- Filter(Negate(is.null), results)
-      if (length(results_filtered) == 0)
-      {
-        stop(paste0("No metric with name='", name, "' / accession='", accession, "' found."))
-      }
-      results_filtered
+      Filter(Negate(is.null), results)
     },
 
     #' @description
@@ -1052,10 +1060,6 @@ MzQCbaseQuality = R6Class(
     #' @param context Optional string describing location in mzQC structure that is used for more informative warning texts.
     fromData = function( mdata, context = "MzQCbaseQuality")
     {
-
-      self$metadata = fromDatatoMzQCobj(MzQCmetadata, mdata$metadata)
-      self$qualityMetrics = fromDatatoMzQC(MzQCqualityMetric, mdata$qualityMetrics) ## if mdata$qualityMetrics is empty, or NA, the empty list will be returned
-
       # Required fields
       #  - metadata is a single element
       metadata_data = check_field_exists(mdata, "metadata", "MzQCbaseQuality", paste0(context, "$metadata"), NULL)
@@ -1074,23 +1078,6 @@ MzQCbaseQuality = R6Class(
 setOldClass("MzQCbaseQuality")
 asJSON.MzQCbaseQuality = function(x, ...) x$toJSON(...)
 setMethod("asJSON", "MzQCbaseQuality", asJSON.MzQCbaseQuality)
-
-
-#' Extract a certain metric from a runQuality's list of MzQCqualityMetric
-#'
-#' You must provide either the accession or the name of the metric, but not both.
-#'
-#' Usually there should be only one MzQCqualityMetric which matches,
-#' however, this function will return all matches.
-#'
-#' Note: this function will stop() if not results are found
-#'
-#' @name MzQCbaseQuality_getMetric
-#'
-#' @param accession Accession of the MzQCqualityMetric
-#' @param name Name of the MzQCqualityMetric (less stable than accession)
-#' @return A list of MzQCqualityMetric's which match.
-NULL
 
 
 #'
